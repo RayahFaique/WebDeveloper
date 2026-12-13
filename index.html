@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
 
 <style>
 
-/* GENERAL STYLING */
+/* GENERAL */
 
 :root {
     --burgundy: #4a071b;
@@ -33,7 +34,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* NAVIGATION BAR */
+/* NAVIGATION */
 
 header {
     max-width: 1200px;
@@ -65,23 +66,32 @@ nav a {
     text-transform: uppercase;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: var(--light-pink);
 }
 
-/* GENERAL SECTIONS */
+/* PAGE LAYOUT */
 
 main {
     max-width: 1200px;
     margin: auto;
 }
 
-section {
-    scroll-margin-top: 20px;
+.page {
+    display: none;
     margin-top: 25px;
 }
 
-/* HOME / HERO */
+.page.active {
+    display: block;
+}
+
+section {
+    scroll-margin-top: 20px;
+}
+
+/* HOMEPAGE INTRO */
 
 .hero {
     background: var(--pink);
@@ -113,16 +123,19 @@ section {
     background: var(--dark);
 }
 
-/* SKILLS */
+/* SKILLS BOXES */
 
 .skills {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
+
+    /* Separates skills from introduction */
+    margin-top: 25px;
 }
 
 .skill {
-    min-height: 150px;
+    min-height: 175px;
     padding: 20px;
     background: var(--pink);
     text-align: center;
@@ -139,13 +152,15 @@ section {
 
 .skill p {
     font-size: 0.9rem;
+    line-height: 1.5;
 }
 
-/* SECTION HEADINGS */
+/* PAGE HEADINGS */
 
 .heading {
     background: var(--pink);
     padding: 12px 15px;
+    margin-bottom: 20px;
 }
 
 .heading h1 {
@@ -153,7 +168,7 @@ section {
     font-size: 1.5rem;
 }
 
-/* PROJECTS */
+/* PROJECTS PAGE */
 
 .projects {
     display: grid;
@@ -184,7 +199,7 @@ section {
     line-height: 1.5;
 }
 
-/* ABOUT */
+/* ABOUT PAGE */
 
 .about {
     background: var(--light-pink);
@@ -199,15 +214,16 @@ section {
     font-size: 1.1rem;
 }
 
-/* CONTACT */
+/* CONTACT FOOTER */
 
 .contact {
+    max-width: 1200px;
+    margin: 25px auto 0;
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     gap: 22px;
     padding: 18px;
     background: var(--pale-pink);
-    margin-top: 25px;
 }
 
 .contact h2 {
@@ -279,7 +295,7 @@ button:hover {
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- NAVIGATION BAR -->
 
 <header>
 
@@ -288,9 +304,9 @@ button:hover {
     </div>
 
     <nav>
-        <a href="#home">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#about" class="nav-link">About</a>
     </nav>
 
 </header>
@@ -300,9 +316,9 @@ button:hover {
 
 <!-- HOME PAGE -->
 
-<section id="home">
+<div id="home" class="page">
 
-    <div class="hero">
+    <section class="hero">
 
         <h1>
             We are Aanya and Rayah, students of
@@ -321,12 +337,12 @@ button:hover {
 
         </div>
 
-    </div>
+    </section>
 
 
     <!-- SKILLS -->
 
-    <div class="skills">
+    <section class="skills">
 
         <article class="skill">
             <h2>HTML</h2>
@@ -343,14 +359,14 @@ button:hover {
             <p>Adding interactions and making websites respond to users.</p>
         </article>
 
-    </div>
+    </section>
 
-</section>
+</div>
 
 
 <!-- PROJECTS PAGE -->
 
-<section id="projects">
+<div id="projects" class="page">
 
     <div class="heading">
         <h1>Things We've Created (And Will Continue To Grow):</h1>
@@ -378,12 +394,12 @@ button:hover {
 
     </div>
 
-</section>
+</div>
 
 
 <!-- ABOUT PAGE -->
 
-<section id="about">
+<div id="about" class="page">
 
     <div class="heading">
         <h1>About Us:</h1>
@@ -409,10 +425,12 @@ button:hover {
 
     </div>
 
-</section>
+</div>
+
+</main>
 
 
-<!-- CONTACT FORM -->
+<!-- CONTACT FOOTER -->
 
 <footer class="contact">
 
@@ -444,9 +462,7 @@ button:hover {
             required
         ></textarea>
 
-        <button type="submit">
-            Send
-        </button>
+        <button type="submit">Send</button>
 
         <p id="feedback" aria-live="polite"></p>
 
@@ -454,12 +470,54 @@ button:hover {
 
 </footer>
 
-</main>
 
-
-<!-- JAVASCRIPT -->
+<!-- JAVASCRIPT: PAGE NAVIGATION -->
 
 <script>
+
+// Show the selected page
+
+function showPage() {
+
+    const pageName = window.location.hash.substring(1) || "home";
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageName);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    } else {
+        document.getElementById("home").classList.add("active");
+    }
+
+    // Highlight the selected navigation link
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + pageName) {
+            link.classList.add("active");
+        }
+    });
+
+    window.scrollTo(0, 0);
+}
+
+// Listen for navigation changes
+
+window.addEventListener("hashchange", showPage);
+
+// Display the correct page when website opens
+
+showPage();
+
+
+// CONTACT FORM
 
 document.getElementById("contactForm")
 .addEventListener("submit", function(event) {
