@@ -1,40 +1,333 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rayah & Aanya | Home</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rayah & Aanya | Portfolio</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+:root {
+    --burgundy: #4a071b;
+    --dark: #310414;
+    --pink: #c78386;
+    --light-pink: #e8aaa8;
+    --pale-pink: #f2c3bd;
+    --white: #fff8f6;
+    --text: #241016;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 22px;
+    background: var(--burgundy);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid var(--light-pink);
+    color: var(--white);
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--light-pink);
+}
+
+/* GENERAL SECTIONS */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 20px;
+    margin-top: 25px;
+}
+
+/* HOME / HERO */
+
+.hero {
+    background: var(--pink);
+    padding: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.3;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 17px;
+    background: var(--burgundy);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.button:hover {
+    background: var(--dark);
+}
+
+/* SKILLS */
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.skill {
+    min-height: 150px;
+    padding: 20px;
+    background: var(--pink);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.skill h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 300;
+    font-style: italic;
+}
+
+.skill p {
+    font-size: 0.9rem;
+}
+
+/* SECTION HEADINGS */
+
+.heading {
+    background: var(--pink);
+    padding: 12px 15px;
+}
+
+.heading h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+    gap: 20px;
+}
+
+.project {
+    background: var(--pink);
+    padding: 14px;
+}
+
+.project-image {
+    min-height: 170px;
+    display: grid;
+    place-items: center;
+    background: var(--light-pink);
+    border: 8px solid #d99b9b;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.project h2 {
+    font-size: 1.2rem;
+}
+
+.project p {
+    line-height: 1.5;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--light-pink);
+    padding: 35px;
+    text-align: center;
+}
+
+.about p {
+    max-width: 900px;
+    margin: 0 auto 18px;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* CONTACT */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 22px;
+    padding: 18px;
+    background: var(--pale-pink);
+    margin-top: 25px;
+}
+
+.contact h2 {
+    margin-top: 0;
+}
+
+.contact p {
+    line-height: 1.5;
+}
+
+.contact form {
+    display: grid;
+    gap: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9c6468;
+    background: #d69b9b;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+button {
+    width: fit-content;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--burgundy);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--dark);
+}
+
+#feedback {
+    font-weight: bold;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-<header class="site-header">
-    <a class="brand" href="index.html">Rayah & Aanya</a>
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        Rayah & Aanya
+    </div>
 
     <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="about.html">About</a>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
     </nav>
+
 </header>
+
 
 <main>
 
-    <section class="hero">
+<!-- HOME PAGE -->
+
+<section id="home">
+
+    <div class="hero">
+
         <h1>
             We are Aanya and Rayah, students of
             Arthur Phillip High School. This is our portfolio.
         </h1>
 
-        <div class="actions">
-            <a class="button" href="projects.html">Explore Our Work</a>
-            <a class="button secondary" href="about.html">Get To Know Us</a>
-        </div>
-    </section>
+        <div class="buttons">
 
-    <section class="skills">
+            <a href="#projects" class="button">
+                Explore Our Work
+            </a>
+
+            <a href="#about" class="button">
+                Get To Know Us
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="skills">
 
         <article class="skill">
             <h2>HTML</h2>
@@ -43,7 +336,7 @@
 
         <article class="skill">
             <h2>CSS</h2>
-            <p>Creating layouts, colours, animations and responsive designs.</p>
+            <p>Creating layouts, colours and responsive designs.</p>
         </article>
 
         <article class="skill">
@@ -51,29 +344,139 @@
             <p>Adding interactions and making websites respond to users.</p>
         </article>
 
-    </section>
+    </div>
 
-</main>
+</section>
+
+
+<!-- PROJECTS PAGE -->
+
+<section id="projects">
+
+    <div class="heading">
+        <h1>Things We've Created (And Will Continue To Grow):</h1>
+    </div>
+
+    <div class="projects">
+
+        <article class="project">
+
+            <div class="project-image">
+                FITCHECK
+            </div>
+
+            <h2>FITCHECK – 2026</h2>
+
+            <p>
+                An app that helps you decide what to wear.
+                This project explores how a simple idea can
+                become an interactive digital experience.
+            </p>
+
+            <p><strong>HTML · CSS · JavaScript</strong></p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section id="about">
+
+    <div class="heading">
+        <h1>About Us:</h1>
+    </div>
+
+    <div class="about">
+
+        <p>
+            We are students at Arthur Phillip High School,
+            studying Computer Technology. This website is
+            for showing what projects we've made during
+            this course and whatever we might make later on.
+            We've learnt how to use HTML, CSS, and JavaScript
+            to create websites and apps, implementing our
+            creative sides into it as well.
+        </p>
+
+        <p>
+            So this portfolio is part of our journey.
+            It gives us a place to share projects, practise
+            design, and keep track of the skills we're developing.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT FORM -->
 
 <footer class="contact">
 
     <div>
+
         <h2>Have a question?</h2>
+
         <p>
             This is a school portfolio demonstration.
             You can use the form to test the interaction,
             but it does not send messages.
         </p>
+
     </div>
 
-    <form data-demo-form>
-        <input type="text" placeholder="Name" required>
-        <textarea placeholder="Message" rows="2" required></textarea>
-        <button type="submit">Send</button>
-        <p class="feedback" aria-live="polite"></p>
+    <form id="contactForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Name"
+            required
+        >
+
+        <textarea
+            id="message"
+            placeholder="Message"
+            rows="2"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send
+        </button>
+
+        <p id="feedback" aria-live="polite"></p>
+
     </form>
 
 </footer>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    document.getElementById("feedback").textContent =
+        "Thank you, " + name + "! This is a demonstration form.";
+
+    this.reset();
+
+});
+
+</script>
 
 </body>
 </html>
