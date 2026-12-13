@@ -9,7 +9,8 @@
 <!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 
 /* GENERAL */
@@ -38,11 +39,11 @@ body {
 }
 
 /* HEADINGS AND LOGO */
-    
+
 h1, h2, h3, .logo {
     font-family: "Playfair Display", serif !important;
 }
-    
+
 /* NAVIGATION */
 
 header {
@@ -184,9 +185,23 @@ section {
     gap: 20px;
 }
 
+/* CLICKABLE PROJECT CARD */
+
+.project-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
 .project {
     background: var(--pink);
     padding: 14px;
+    transition: transform 0.2s ease;
+}
+
+.project-link:hover .project {
+    transform: translateY(-4px);
+    cursor: pointer;
 }
 
 /* FITCHECK IMAGE */
@@ -235,18 +250,6 @@ section {
     background: var(--pale-pink);
 }
 
-.project-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
-.project-link:hover .project {
-    transform: translateY(-4px);
-    transition: 0.2s ease;
-    cursor: pointer;
-}
-
 .contact h2 {
     margin-top: 0;
 }
@@ -265,7 +268,7 @@ input, textarea {
     padding: 12px;
     border: 1px solid #9c6468;
     background: #d69b9b;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1rem;
 }
 
@@ -277,7 +280,7 @@ button {
     background: var(--burgundy);
     color: white;
     font-weight: bold;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     cursor: pointer;
 }
 
@@ -333,7 +336,6 @@ button:hover {
 
 </header>
 
-
 <main>
 
 <!-- HOME PAGE -->
@@ -361,7 +363,6 @@ button:hover {
 
     </section>
 
-
     <!-- SKILLS -->
 
     <section class="skills">
@@ -385,7 +386,6 @@ button:hover {
 
 </div>
 
-
 <!-- PROJECTS PAGE -->
 
 <div id="projects" class="page">
@@ -396,33 +396,40 @@ button:hover {
 
     <div class="projects">
 
-        <article class="<a href="fitcheck.html" class="project-link" target="_blank">
-            <article class="project">">
+        <!-- ENTIRE FITCHECK CARD IS CLICKABLE -->
 
-            <!-- FITCHECK COVER IMAGE -->
+        <a
+            href="fitcheck.html"
+            class="project-link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
 
-            <img
-                class="project-image"
-                src="https://raw.githubusercontent.com/RayahFaique/WebDeveloper/main/FitCheck.jpg"
-                alt="FitCheck - Outfits made easy"
-            >
+            <article class="project">
 
-            <h2>FITCHECK – 2026</h2>
+                <img
+                    class="project-image"
+                    src="https://raw.githubusercontent.com/RayahFaique/WebDeveloper/main/FitCheck.jpg"
+                    alt="FitCheck - Outfits made easy"
+                >
 
-            <p>
-                An app that helps you decide what to wear.
-                This project explores how a simple idea can
-                become an interactive digital experience.
-            </p>
+                <h2>FITCHECK – 2026</h2>
 
-            <p><strong>HTML · CSS · JavaScript</strong></p>
+                <p>
+                    An app that helps you decide what to wear.
+                    This project explores how a simple idea can
+                    become an interactive digital experience.
+                </p>
+
+                <p><strong>HTML · CSS · JavaScript</strong></p>
 
             </article>
+
         </a>
+
     </div>
 
 </div>
-
 
 <!-- ABOUT PAGE -->
 
@@ -455,7 +462,6 @@ button:hover {
 </div>
 
 </main>
-
 
 <!-- CONTACT FOOTER -->
 
@@ -497,7 +503,6 @@ button:hover {
 
 </footer>
 
-
 <!-- JAVASCRIPT: PAGE NAVIGATION -->
 
 <script>
@@ -536,7 +541,6 @@ function showPage() {
 window.addEventListener("hashchange", showPage);
 
 showPage();
-
 
 // CONTACT FORM
 
