@@ -1,7 +1,79 @@
 <!DOCTYPE html>
-  <head>
-    <title>Aanya & Rayah's Web Developer Site</title>
-  </head>
-  <body>
-  </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayah & Aanya | Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">Rayah & Aanya</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>
+            We are Aanya and Rayah, students of
+            Arthur Phillip High School. This is our portfolio.
+        </h1>
+
+        <div class="actions">
+            <a class="button" href="projects.html">Explore Our Work</a>
+            <a class="button secondary" href="about.html">Get To Know Us</a>
+        </div>
+    </section>
+
+    <section class="skills">
+
+        <article class="skill">
+            <h2>HTML</h2>
+            <p>Structuring pages with clear, meaningful content.</p>
+        </article>
+
+        <article class="skill">
+            <h2>CSS</h2>
+            <p>Creating layouts, colours, animations and responsive designs.</p>
+        </article>
+
+        <article class="skill">
+            <h2>JAVASCRIPT</h2>
+            <p>Adding interactions and making websites respond to users.</p>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="contact">
+
+    <div>
+        <h2>Have a question?</h2>
+        <p>
+            This is a school portfolio demonstration.
+            You can use the form to test the interaction,
+            but it does not send messages.
+        </p>
+    </div>
+
+    <form data-demo-form>
+        <input type="text" placeholder="Name" required>
+        <textarea placeholder="Message" rows="2" required></textarea>
+        <button type="submit">Send</button>
+        <p class="feedback" aria-live="polite"></p>
+    </form>
+
+</footer>
+
+</body>
 </html>
