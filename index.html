@@ -128,8 +128,6 @@ section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-
-    /* Separates skills from introduction */
     margin-top: 25px;
 }
 
@@ -180,14 +178,15 @@ section {
     padding: 14px;
 }
 
+/* FITCHECK IMAGE */
+
 .project-image {
-    min-height: 170px;
-    display: grid;
-    place-items: center;
-    background: var(--light-pink);
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
     border: 8px solid #d99b9b;
-    font-size: 2rem;
-    font-weight: bold;
+    border-radius: 4px;
 }
 
 .project h2 {
@@ -375,9 +374,13 @@ button:hover {
 
         <article class="project">
 
-            <div class="project-image">
-                FITCHECK
-            </div>
+            <!-- FITCHECK COVER IMAGE -->
+
+            <img
+                src="images/FitCheck.jpg"
+                alt="Fitcheck - Outfits made easy"
+                class="project-image"
+            >
 
             <h2>FITCHECK – 2026</h2>
 
@@ -474,8 +477,6 @@ button:hover {
 
 <script>
 
-// Show the selected page
-
 function showPage() {
 
     const pageName = window.location.hash.substring(1) || "home";
@@ -494,7 +495,7 @@ function showPage() {
         document.getElementById("home").classList.add("active");
     }
 
-    // Highlight the selected navigation link
+    // Highlight selected navigation link
 
     document.querySelectorAll(".nav-link").forEach(link => {
         link.classList.remove("active");
@@ -507,11 +508,7 @@ function showPage() {
     window.scrollTo(0, 0);
 }
 
-// Listen for navigation changes
-
 window.addEventListener("hashchange", showPage);
-
-// Display the correct page when website opens
 
 showPage();
 
