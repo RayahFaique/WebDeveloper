@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Fitcheck</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@1,400&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+      .hidden {
+        display: none !important;
+      }
+
+      #welcome-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #434C5B;
+        color: #FFFFFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+
+      .screen-content {
+        text-align: center;
+        font-family: sans-serif;
+      }
+
+      .logo-text {
+        font-family: 'Alex Brush', cursive;
+        margin: 0;
+      }
+
+      h1.logo-text {
+        font-size: 4rem;
+      }
+
+      p.logo-text {
+        font-size: 1.5rem;
+      }
+
+      #main-content {
+        width: 100vw;
+        height: 100vh;
+        background-color: #4A5361;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .main-brand-title {
+        color: #E2E5EB;
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 2.5rem;
+        margin: 0;
+        margin-top: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+      }
+
+      .auth-button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+        max-width: 320px;
+        z-index: 10;
+      }
+
+      .custom-btn {
+        background-color: #1A242F;
+        color: #E3E5EB;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2rem;
+        padding: 16px;
+        border: 2px solid #0D131A;
+        border-radius: 16px;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.1s ease;
+      }
+
+      .custom-btn:active {
+        transform: scale(0.98);
+      }
+
+      .main-brand-tagline {
+        color: #E2E5EB;
+        font-family: 'Alex Brush', cursive;
+        font-size: 1.6rem;
+        font-weight: 400;
+        margin: 0;
+        margin-bottom: 20px;
+        opacity: 0.9;
+      }
+
+      .form-panel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #4A5361;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 24px;
+        box-sizing: border-box;
+        z-index: 20;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+
+      .form-subheading {
+        color: #E2E5EB;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-decoration: underline;
+        margin-top: 5px;
+        margin-bottom: 25px;
+      }
+
+      .input-container {
+        width: 100%;
+        max-width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .input-field-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .input-label {
+        color: #B4B9C3;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+        border: none;
+        background-color: #FFFFFF;
+        box-sizing: border-box;
+        outline: none;
+      }
+
+      .form-submit-btn {
+        background-color: #1A242F;
+        color: #E3E5EB;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        padding: 10px 24px;
+        border: 2px solid #0D131A;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 15px;
+        align-self: center;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      .form-switch-link {
+        color: #B4B9C3;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.9rem;
+        text-decoration: underline;
+        cursor: pointer;
+        margin-top: auto;
+        margin-bottom: 10px;
+        align-self: flex-end;
+        max-width: 320px;
+        width: 100%;
+        text-align: right;
+      }
+
+      .hidden {
+        opacity: 0;
+        pointer-events: none;
+        display: none !important;
+      }
+
+      #screen {
+        position: absolute;
+        top: 20px;
+        color: #FFFFFF;
+        font-family: sans-serif;
+        z-index: 100;
+        font-weight: bold;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 4px 8px;
+        border-radius: 4px;
+      }
+
+      .step-screen {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        background-color: #4A5361;
+        color: #E2E5EB;
+        box-sizing: border-box;
+        padding: 35px 24px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-y: auto;
+        text-align: center;
+      }
+
+      .step-lego {
+        font-family: 'Alex Brush', cursive;
+        font-size: 2.7rem;
+        font-weight: 400;
+        margin: 0 0 8px;
+        line-height: 1.3;
+      }
+
+      .step-heading {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        font-weight: 500;
+        margin: 0 0 28px;
+        max-width: 340px;
+      }
+
+      .choice-grid {
+        width: 100%;
+        max-width: 300px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 22px;
+        justify-items: center;
+      }
+
+      .choice-card {
+        background: transparent;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        color: #C9D8E5;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        transition: transform 0.15s, border-color 0.15s;
+      }
+
+      .choice-card:active {
+        transform: scale(0.96);
+      }
+
+      .choice-card.selected {
+        border-color: #E2E5EB;
+        background: rgba(255, 255, 255, 0.10);
+      }
+
+      .mood-face {
+        width: 72px;
+        height: 72px;
+        background: #FFFFFF;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: sans-serif;
+        font-size: 2.5rem;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .mood-face.bad,
+      .mood-face.meh {
+        clip-path: polygon(
+          50% 0%, 60% 12%, 73% 4%, 78% 18%, 93% 17%,
+          91% 32%, 100% 42%, 90% 52%, 97% 66%, 82% 72%,
+          83% 88%, 67% 87%, 57% 100%, 47% 89%, 33% 96%,
+          27% 82%, 12% 83%, 15% 67%, 0 59%, 10% 47%,
+          3% 34%, 18% 29%, 15% 13%, 31% 16%, 40% 3%
+        );
+      }
+
+      .mood-face.bad {
+        background-color: #A98BE9;
+      }
+
+      .mood-face.meh {
+        background-color: #A8AED4;
+      }
+
+      .mood-face.okay {
+        background-color: #8FD0ED;
+        border-radius: 50%;
+      }
+
+      .mood-face.good {
+        background-color: #F5C568;
+        border-radius: 50%;
+      }
+
+      .mood-face.great {
+        background-color: #F2A85F;
+        border-radius: 50%;
+      }
+
+      .mood-face .eyes {
+        position: absolute;
+        top: 25px;
+        display: flex;
+        justify-content: space-between;
+        width: 30px;
+      }
+
+      .mood-face .eyes span {
+        width: 5px;
+        height: 7px;
+        background-color: #172331;
+        border-radius: 50%;
+      }
+
+      .mood-face .mouth {
+        position: absolute;
+        top: 43px;
+        width: 20px;
+        height: 9px;
+        border-top: 4px solid #172331;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .mood-face.okay .mouth,
+      .mood-face.meh .mouth {
+        top: 43px;
+        width: 20px;
+        height: 4px;
+        border: none;
+        border-radius: 3px;
+        background-color: #172331;
+      }
+
+      .mood-face.good .mouth,
+      .mood-face.great .mouth {
+        top: 38px;
+        width: 23px;
+        height: 12px;
+        border: none;
+        background-color: #172331;
+        border-radius: 4px 4px 15px 15px;
+      }
+
+      .mood-face.great .mouth {
+        width: 28px;
+        height: 16px;
+      }
+
+      .step-continue {
+        width: 100%;
+        max-width: 270px;
+        padding: 10px 16px;
+        margin-top: auto;
+        background-color: #14232E;
+        color: #E2E5EB;
+        border: none;
+        border-radius: 18px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      .step-continue.active {
+        transform: scale(0.98);
+      }
+
+      .style-options {
+        width: 100%;
+        max-width: 270px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 auto;
+      }
+
+      .style-button,
+      .event-button {
+        width: 100%;
+        padding: 9px 12px;
+        background-color: #718BA6;
+        color: #F1F5F9;
+        border: 2px solid transparent;
+        border-radius: 18px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+
+      .style-button.selected,
+      .event-button.selected {
+        background-color: #8CA4BD;
+        border-color: #E2E5EB;
+      }
+
+      .event-options {
+        width: 100%;
+        max-width: 270px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 360px) {
+        .step-screen {
+          padding: 25px 18px 24px;
+        }
+
+        .step-lego {
+          font-size: 2.4rem;
+        }
+
+        .choice-grid {
+          gap: 12px 14px;
+        }
+
+        .mood-face {
+          width: 64px;
+          height: 64px;
+        }
+
+        .choice-card {
+          font-size: 0.9rem;
+        }
+      }
+
+      .recommendations-screen,
+      .final-outfit-screen {
+        gap: 8px;
+      }
+
+      .recommendations-screen {
+        padding: 16px 14px 18px;
+      }
+
+      .recommendations-screen .step-lego,
+      .final-outfit-screen .step-lego {
+        font-size: 2.4rem;
+        margin-bottom: 0;
+      }
+
+      .recommendations-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.15rem;
+        margin: 0 0 2px;
+      }
+
+      .recommendation-category {
+        width: 100%;
+        max-width: 330px;
+        text-align: left;
+      }
+
+      .recommendation-category h3 {
+        color: #C9D8E5;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.15rem;
+        margin: 0 0 5px;
+      }
+
+      .recommendation-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .recommendation-item {
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        overflow: hidden;
+        cursor: pointer;
+        border: 3px solid transparent;
+        border-radius: 10px;
+        background: #FFFFFF;
+      }
+
+      .recommendation-item img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .recommendation-item.selected {
+        border-color: #B9D9F0;
+        box-shadow: 0 0 0 2px #14232E;
+      }
+
+      .recommendation-item:focus-visible {
+        outline: 3px solid #FFFFFF;
+        outline-offset: 2px;
+      }
+
+      .recommendations-screen .step-continue {
+        flex-shrink: 0;
+        margin-top: auto;
+      }
+
+      .final-outfit-screen {
+        justify-content: flex-start;
+        padding: 20px 16px;
+      }
+
+      .final-outfit-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.2rem;
+        margin: 4px 0;
+      }
+
+      .final-outfit-message {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        margin: 0 0 8px;
+      }
+
+      #selected-outfit {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        overflow-y: auto;
+        min-height: 0;
+        padding: 4px 0;
+      }
+
+      .outfit-piece {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .outfit-piece img {
+        width: 76px;
+        height: 76px;
+        object-fit: cover;
+        background: #FFFFFF;
+        border-radius: 9px;
+      }
+
+      .outfit-piece span {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.7rem;
+        color: #E2E5EB;
+      }
+
+      .final-buttons {
+        width: 100%;
+        max-width: 330px;
+        display: flex;
+        gap: 10px;
+        padding-top: 8px;
+        flex-shrink: 0;
+      }
+
+      .final-buttons button {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 6px;
+        background: #14232E;
+        color: #E2E5EB;
+        border: none;
+        border-radius: 16px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .final-buttons button:active {
+        transform: scale(0.98);
+      }
+
+      @media (max-height: 700px) {
+        .recommendations-screen {
+          padding-top: 8px;
+          padding-bottom: 10px;
+          gap: 5px;
+        }
+
+        .recommendations-screen .step-lego,
+        .final-outfit-screen .step-lego {
+          font-size: 2rem;
+        }
+
+        .recommendation-category h3 {
+          font-size: 0.95rem;
+        }
+
+        .recommendation-grid {
+          gap: 6px;
+        }
+
+        .recommendation-item {
+          border-radius: 7px;
+        }
+
+        .final-outfit-screen {
+          padding-top: 10px;
+          padding-bottom: 10px;
+          gap: 5px;
+        }
+
+        .outfit-piece img {
+          width: 58px;
+          height: 58px;
+        }
+
+        #selected-outfit {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="welcome-screen">
+      <div class="screen-content">
+        <h1 class="logo-text">Fitcheck</h1>
+        <p class="logo-text">Outfits made easy</p>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <h2 class="main-brand-title">FitCheck</h2>
+
+      <div id="menu-buttons-view" class="auth-button-group">
+        <button class="custom-btn" onclick="showLogin()">Log In</button>
+        <button class="custom-btn" onclick="showSignup()">Sign up</button>
+      </div>
+
+      <div id="login-screen" class="form-panel hidden">
+        <div class="form-subheading">Log In</div>
+
+        <div class="input-container">
+          <div class="input-field-wrapper">
+            <label class="input-label" for="login-username">Username:</label>
+            <input type="text" id="login-username" class="form-input" autocomplete="username">
+          </div>
+
+          <div class="input-field-wrapper">
+            <label class="input-label" for="login-gmail">Gmail:</label>
+            <input type="email" id="login-gmail" class="form-input" autocomplete="email">
+          </div>
+
+          <div class="input-field-wrapper">
+            <label class="input-label" for="login-password">Password:</label>
+            <input type="password" id="login-password" class="form-input" autocomplete="current-password">
+          </div>
+
+          <button class="form-submit-btn" onclick="submitLogin()">LOG IN</button>
+          <div class="form-switch-link" onclick="showSignup()">SIGN UP</div>
+        </div>
+      </div>
+
+      <div id="signup-screen" class="form-panel hidden">
+        <div class="form-subheading">Sign Up</div>
+
+        <div class="input-container">
+          <div class="input-field-wrapper">
+            <label class="input-label" for="signup-username">Username:</label>
+            <input type="text" id="signup-username" class="form-input" autocomplete="username">
+          </div>
+
+          <div class="input-field-wrapper">
+            <label class="input-label" for="signup-gmail">Gmail:</label>
+            <input type="email" id="signup-gmail" class="form-input" autocomplete="email">
+          </div>
+
+          <div class="input-field-wrapper">
+            <label class="input-label" for="signup-password">Password:</label>
+            <input type="password" id="signup-password" class="form-input" autocomplete="new-password">
+          </div>
+
+          <button class="form-submit-btn" onclick="submitSignup()">SIGN UP</button>
+        </div>
+
+        <div class="form-switch-link" onclick="showLogin()">LOG IN</div>
+      </div>
+
+      <p class="main-brand-tagline">"Outfits made easy"</p>
+
+      <div id="screen" class="hidden"></div>
+
+      <div id="mood-screen" class="step-screen hidden">
+        <h1 class="step-lego">FitCheck</h1>
+        <h2 class="step-heading">How are you feeling today?</h2>
+
+        <div class="choice-grid">
+          <button class="choice-card" onclick="selectChoice('mood', this, 'Bad')">
+            <div class="mood-face bad">
+              <div class="eyes"><span></span><span></span></div>
+              <div class="mouth"></div>
+            </div>
+            <span>Bad</span>
+          </button>
+
+          <button class="choice-card" onclick="selectChoice('mood', this, 'Meh')">
+            <div class="mood-face meh">
+              <div class="eyes"><span></span><span></span></div>
+              <div class="mouth"></div>
+            </div>
+            <span>Meh</span>
+          </button>
+
+          <button class="choice-card" onclick="selectChoice('mood', this, 'Okay')">
+            <div class="mood-face okay">
+              <div class="eyes"><span></span><span></span></div>
+              <div class="mouth"></div>
+            </div>
+            <span>Okay</span>
+          </button>
+
+          <button class="choice-card" onclick="selectChoice('mood', this, 'Good')">
+            <div class="mood-face good">
+              <div class="eyes"><span></span><span></span></div>
+              <div class="mouth"></div>
+            </div>
+            <span>Good</span>
+          </button>
+
+          <button class="choice-card" onclick="selectChoice('mood', this, 'Great')">
+            <div class="mood-face great">
+              <div class="eyes"><span></span><span></span></div>
+              <div class="mouth"></div>
+            </div>
+            <span>Great</span>
+          </button>
+        </div>
+
+        <button class="step-continue" onclick="continueToStyle()">CONTINUE</button>
+      </div>
+
+      <div id="style-screen" class="step-screen hidden">
+        <h1 class="step-lego">FitCheck</h1>
+        <h2 class="step-heading">What type of clothing would you like?</h2>
+
+        <div class="style-options">
+          <button class="style-button" onclick="selectChoice('style', this, 'Masculine')">Masculine</button>
+          <button class="style-button" onclick="selectChoice('style', this, 'Androgynous')">Androgynous</button>
+          <button class="style-button" onclick="selectChoice('style', this, 'Feminine')">Feminine</button>
+          <button class="style-button" onclick="selectChoice('style', this, 'Any')">Any</button>
+        </div>
+
+        <button class="step-continue" onclick="continueToEvent()">CONTINUE</button>
+        <button class="step-continue" style="margin-top: 12px;" onclick="showStep('mood-screen')">BACK</button>
+      </div>
+
+      <div id="event-screen" class="step-screen hidden">
+        <h1 class="step-lego">Fitcheck</h1>
+        <h2 class="step-heading">What event are you going to?</h2>
+
+        <div class="event-options">
+          <button class="event-button" onclick="selectChoice('event', this, 'Funeral')">Funeral</button>
+          <button class="event-button" onclick="selectChoice('event', this, 'Wedding')">Wedding</button>
+          <button class="event-button" onclick="selectChoice('event', this, 'Casual meetup')">Casual meetup</button>
+          <button class="event-button" onclick="selectChoice('event', this, 'Office meeting')">Office meeting</button>
+          <button class="event-button" onclick="selectChoice('event', this, 'Date')">Date</button>
+        </div>
+
+        <button class="step-continue" onclick="finishSelections()">CONTINUE</button>
+        <button class="step-continue" style="margin-top: 12px;" onclick="showStep('style-screen')">BACK</button>
+      </div>
+
+      <div id="recommendations-screen" class="step-screen recommendations-screen hidden">
+        <h1 class="step-lego">FitCheck</h1>
+        <h2 class="recommendations-title">Recommendations</h2>
+
+        <section class="recommendation-category" data-category="hair">
+          <h3>Hair</h3>
+          <div class="recommendation-grid">
+            <button class="recommendation-item" onclick="selectOutfitItem('hair', this, 'Hair 1', 'hair1.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/hair1.jpg" alt="Hairstyle option 1">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('hair', this, 'Hair 2', 'hair2.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/hair2.jpg" alt="Hairstyle option 2">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('hair', this, 'Hair 3', 'hair3.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/hair3.jpg" alt="Hairstyle option 3">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('hair', this, 'Hair 4', 'hair4.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/hair4.jpg" alt="Hairstyle option 4">
+            </button>
+          </div>
+        </section>
+
+        <section class="recommendation-category" data-category="accessories">
+          <h3>Accessories</h3>
+          <div class="recommendation-grid">
+            <button class="recommendation-item" onclick="selectOutfitItem('accessories', this, 'Accessory 1', 'accessories1.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/accessories1.jpg" alt="Accessory option 1">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('accessories', this, 'Accessory 2', 'accessories2.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/accessories2.jpg" alt="Accessory option 2">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('accessories', this, 'Accessory 3', 'accessories3.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/accessories3.jpg" alt="Accessory option 3">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('accessories', this, 'Accessory 4', 'accessories4.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/accessories4.jpg" alt="Accessory option 4">
+            </button>
+          </div>
+        </section>
+
+        <section class="recommendation-category" data-category="upper-body">
+          <h3>Upper Body</h3>
+          <div class="recommendation-grid">
+            <button class="recommendation-item" onclick="selectOutfitItem('upper-body', this, 'Top 1', 'tops1.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/tops1.jpg" alt="Top option 1">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('upper-body', this, 'Top 2', 'tops2.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/tops2.jpg" alt="Top option 2">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('upper-body', this, 'Top 3', 'tops3.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/tops3.jpg" alt="Top option 3">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('upper-body', this, 'Top 4', 'tops4.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/tops4.jpg" alt="Top option 4">
+            </button>
+          </div>
+        </section>
+
+        <section class="recommendation-category" data-category="lower-body">
+          <h3>Lower Body</h3>
+          <div class="recommendation-grid">
+            <button class="recommendation-item" onclick="selectOutfitItem('lower-body', this, 'Bottom 1', 'bottom1.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/bottom1.jpg" alt="Bottom option 1">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('lower-body', this, 'Bottom 2', 'bottom2.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/bottom2.jpg" alt="Bottom option 2">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('lower-body', this, 'Bottom 3', 'bottom3.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/bottom3.jpg" alt="Bottom option 3">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('lower-body', this, 'Bottom 4', 'bottom4.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/bottom4.jpg" alt="Bottom option 4">
+            </button>
+          </div>
+        </section>
+
+        <section class="recommendation-category" data-category="footwear">
+          <h3>Footwear</h3>
+          <div class="recommendation-grid">
+            <button class="recommendation-item" onclick="selectOutfitItem('footwear', this, 'Shoes 1', 'shoes1.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/shoes1.jpg" alt="Shoes option 1">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('footwear', this, 'Shoes 2', 'shoes2.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/shoes2.jpg" alt="Shoes option 2">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('footwear', this, 'Shoes 3', 'shoes3.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/shoes3.jpg" alt="Shoes option 3">
+            </button>
+            <button class="recommendation-item" onclick="selectOutfitItem('footwear', this, 'Shoes 4', 'shoes4.jpg')">
+              <img src="https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/shoes4.jpg" alt="Shoes option 4">
+            </button>
+          </div>
+        </section>
+
+        <button class="step-continue" onclick="showFinalOutfit()">CONTINUE</button>
+      </div>
+
+      <div id="final-outfit-screen" class="step-screen final-outfit-screen hidden">
+        <h1 class="step-lego">FitCheck</h1>
+        <h2 class="final-outfit-title">Your outfit is complete~!</h2>
+        <p class="final-outfit-message">Click on 'Keep Styling' to keep on editing!</p>
+
+        <div id="selected-outfit">
+          <div class="outfit-piece" id="final-hair"></div>
+          <div class="outfit-piece" id="final-accessories"></div>
+          <div class="outfit-piece" id="final-upper-body"></div>
+          <div class="outfit-piece" id="final-lower-body"></div>
+          <div class="outfit-piece" id="final-footwear"></div>
+        </div>
+
+        <div class="final-buttons">
+          <button onclick="keepStyling()">Keep Styling</button>
+          <button onclick="goBackHome()">Go back to home</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      setTimeout(() => {
+        const welcomeScreen = document.getElementById('welcome-screen');
+
+        if (welcomeScreen) {
+          welcomeScreen.style.opacity = '0';
+
+          setTimeout(() => {
+            welcomeScreen.remove();
+          }, 500);
+        }
+      }, 3000);
+
+      const allScreenIds = [
+        "login-screen",
+        "signup-screen",
+        "mood-screen",
+        "style-screen",
+        "event-screen",
+        "recommendations-screen",
+        "final-outfit-screen"
+      ];
+
+      function hideAllScreens() {
+        allScreenIds.forEach(function (id) {
+          const element = document.getElementById(id);
+
+          if (element) {
+            element.classList.add("hidden");
+          }
+        });
+      }
+
+      function showLogin() {
+        hideAllScreens();
+        document.getElementById("menu-buttons-view").classList.add("hidden");
+        document.getElementById("login-screen").classList.remove("hidden");
+      }
+
+      function showSignup() {
+        hideAllScreens();
+        document.getElementById("menu-buttons-view").classList.add("hidden");
+        document.getElementById("signup-screen").classList.remove("hidden");
+      }
+
+      let selectedMood = "";
+      let selectedStyle = "";
+      let selectedEvent = "";
+
+      const selectedOutfit = {
+        hair: null,
+        accessories: null,
+        "upper-body": null,
+        "lower-body": null,
+        footwear: null
+      };
+
+      function selectOutfitItem(category, button, name, imagePath) {
+        const categorySection = button.closest(".recommendation-category");
+
+        categorySection.querySelectorAll(".recommendation-item")
+          .forEach(function (item) {
+            item.classList.remove("selected");
+          });
+
+        button.classList.add("selected");
+
+        selectedOutfit[category] = {
+          name: name,
+          image: imagePath
+        };
+      }
+
+      function showFinalOutfit() {
+        const categories = [
+          { key: "hair", label: "Hair", target: "final-hair" },
+          { key: "accessories", label: "Accessories", target: "final-accessories" },
+          { key: "upper-body", label: "Upper Body", target: "final-upper-body" },
+          { key: "lower-body", label: "Lower Body", target: "final-lower-body" },
+          { key: "footwear", label: "Footwear", target: "final-footwear" }
+        ];
+
+        const missingCategory = categories.find(function (category) {
+          return !selectedOutfit[category.key];
+        });
+
+        if (missingCategory) {
+          alert("Please choose one item for " + missingCategory.label + "!");
+          return;
+        }
+
+        categories.forEach(function (category) {
+          const piece = selectedOutfit[category.key];
+          const container = document.getElementById(category.target);
+
+          container.replaceChildren();
+
+          const image = document.createElement("img");
+          image.src =
+            "https://raw.githubusercontent.com/aanyasingh955-beep/webdesign/main/" +
+            piece.image;
+          image.alt = piece.name;
+
+          const label = document.createElement("span");
+          label.textContent = category.label;
+
+          container.appendChild(image);
+          container.appendChild(label);
+        });
+
+        showStep("final-outfit-screen");
+      }
+
+      function keepStyling() {
+        showStep("recommendations-screen");
+      }
+
+      function goBackHome() {
+        hideAllScreens();
+        document.getElementById("menu-buttons-view").classList.remove("hidden");
+        document.getElementById("screen").classList.add("hidden");
+      }
+
+      function showStep(screenId) {
+        hideAllScreens();
+
+        const target = document.getElementById(screenId);
+
+        if (target) {
+          target.classList.remove("hidden");
+        } else {
+          console.error("Unknown screen:", screenId);
+        }
+      }
+
+      function validateAuthFields(screenId) {
+        const inputs = document.querySelectorAll(
+          `#${screenId} .form-input`
+        );
+
+        for (const input of inputs) {
+          if (input.value.trim() === "") {
+            alert("Please fill in all fields before continuing!");
+            input.focus();
+            return false;
+          }
+
+          if (input.type === "email" && !input.checkValidity()) {
+            alert("Please enter a valid email address!");
+            input.focus();
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      function showStatus(message) {
+        const alertBox = document.getElementById("screen");
+
+        if (!alertBox) return;
+
+        alertBox.textContent = message;
+        alertBox.classList.remove("hidden");
+
+        window.setTimeout(function () {
+          alertBox.classList.add("hidden");
+        }, 3000);
+      }
+
+      function submitLogin() {
+  if (!validateAuthFields("login-screen")) return;
+
+  alert("Logged in successfully!");
+  showStep("mood-screen");
+}
+
+function submitSignup() {
+  if (!validateAuthFields("signup-screen")) return;
+
+  alert("Signed up successfully!");
+  showStep("mood-screen");
+}
+
+
+      function selectChoice(category, button, value) {
+        let buttons;
+
+        if (category === "mood") {
+          buttons = document.querySelectorAll("#mood-screen .choice-card");
+          selectedMood = value;
+        } else if (category === "style") {
+          buttons = document.querySelectorAll("#style-screen .style-button");
+          selectedStyle = value;
+        } else if (category === "event") {
+          buttons = document.querySelectorAll("#event-screen .event-button");
+          selectedEvent = value;
+        } else {
+          return;
+        }
+
+        buttons.forEach(function (item) {
+          item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+      }
+
+      function continueToStyle() {
+        if (selectedMood === "") {
+          alert("Please choose how you're feeling today!");
+          return;
+        }
+
+        showStep("style-screen");
+      }
+
+      function continueToEvent() {
+        if (selectedStyle === "") {
+          alert("Please choose what type of clothing you would like!");
+          return;
+        }
+
+        showStep("event-screen");
+      }
+
+      function finishSelections() {
+        if (selectedEvent === "") {
+          alert("Please choose an event you're going to!");
+          return;
+        }
+
+        showStep("recommendations-screen");
+      }
+    </script>
+  </body>
+</html>
